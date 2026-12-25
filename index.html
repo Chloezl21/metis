@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metis · World maritime & trade flows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="globe"></div>
+
+  <header id="top">
+    <div class="brand">
+      <b>METIS</b>
+      <span>World maritime &amp; trade flows</span>
+    </div>
+    <form id="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Ship name, MMSI, IMO, port, strait or lat,lon" aria-label="Search" />
+      <ul id="results" hidden></ul>
+    </form>
+    <div class="clock" id="clock">--:--:-- UTC</div>
+  </header>
+
+  <aside id="layers" class="panel">
+    <h2>Layers</h2>
+    <div id="layer-list"></div>
+    <h2>Ship types</h2>
+    <div id="type-chips" class="chips"></div>
+    <h2>Trade flows</h2>
+    <div id="flow-chips" class="chips"></div>
+    <h2>Map</h2>
+    <div class="seg" id="basemaps"></div>
+    <h2>Sensor look</h2>
+    <div class="seg" id="modes"></div>
+  </aside>
+
+  <aside id="context" class="panel">
+    <div id="card"></div>
+  </aside>
+
+  <footer id="status">
+    <div id="feeds"></div>
+    <div class="actions">
+      <button id="share" type="button">Copy share link</button>
+      <button id="credits-btn" type="button">Data sources</button>
+    </div>
+  </footer>
+
+  <dialog id="credits">
+    <h2>Data sources</h2>
+    <div id="credits-body"></div>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="hud" aria-hidden="true"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

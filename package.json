@@ -1,0 +1,25 @@
+{
+  "name": "metis-maritime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Metis: a live 3D globe of world shipping, ports, chokepoints and trade flows. Inspired by God's Eye View (MIT).",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node scripts/copy-cesium.mjs",
+    "dev": "node server/index.js --dev",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "build:lanes": "node scripts/build-lanes.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "cesium": "1.148.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "searoute-js": "0.1.0",
+    "vite": "^6.0.0"
+  }
+}

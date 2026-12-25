@@ -1,0 +1,57 @@
+// Major seaborne trade flows drawn on the globe. Each flow is routed along the
+// global maritime network at build time (scripts/build-lanes.mjs writes
+// lanes.json). `weight` (1-10) sets how busy the flow looks and how many
+// simulated ships sail it; `volume` is a rough, rounded public estimate shown
+// for context and labelled as indicative in the app.
+export const COMMODITIES = {
+  container: { label: 'Containers', color: '#4fe3ff' },
+  crude: { label: 'Crude oil', color: '#ff8a3d' },
+  lng: { label: 'LNG', color: '#b48cff' },
+  ironore: { label: 'Iron ore', color: '#ff5470' },
+  coal: { label: 'Coal', color: '#9aa4b1' },
+  grain: { label: 'Grain & soy', color: '#ffd84f' },
+};
+
+export const FLOWS = [
+  { id: 'tp1', from: 'shanghai', to: 'losangeles', commodity: 'container', weight: 10, volume: 'Trans-Pacific: ~20M TEU/yr eastbound (all Asia–N. America)' },
+  { id: 'tp2', from: 'ningbo', to: 'longbeach', commodity: 'container', weight: 8, volume: 'Trans-Pacific: part of ~20M TEU/yr eastbound' },
+  { id: 'tp3', from: 'busan', to: 'seattle', commodity: 'container', weight: 5, volume: 'Pacific Northwest share of trans-Pacific trade' },
+  { id: 'tp4', from: 'shenzhen', to: 'manzanillo', commodity: 'container', weight: 4, volume: 'Asia–Mexico west coast' },
+  { id: 'ae1', from: 'shanghai', to: 'rotterdam', commodity: 'container', weight: 9, volume: 'Asia–Europe: ~17M TEU/yr westbound' },
+  { id: 'ae2', from: 'shenzhen', to: 'hamburg', commodity: 'container', weight: 7, volume: 'Asia–N. Europe' },
+  { id: 'ae3', from: 'singapore', to: 'piraeus', commodity: 'container', weight: 5, volume: 'Asia–Mediterranean' },
+  { id: 'ae4', from: 'ningbo', to: 'valencia', commodity: 'container', weight: 4, volume: 'Asia–W. Mediterranean' },
+  { id: 'ta1', from: 'rotterdam', to: 'newyork', commodity: 'container', weight: 6, volume: 'Transatlantic: ~8M TEU/yr both ways' },
+  { id: 'ta2', from: 'antwerp', to: 'savannah', commodity: 'container', weight: 4, volume: 'N. Europe–US Southeast' },
+  { id: 'aec', from: 'shanghai', to: 'newyork', commodity: 'container', weight: 5, volume: 'Asia–US East Coast via Panama' },
+  { id: 'ia1', from: 'shanghai', to: 'singapore', commodity: 'container', weight: 8, volume: 'Intra-Asia, the largest trade lane by volume' },
+  { id: 'ia2', from: 'singapore', to: 'jebelali', commodity: 'container', weight: 6, volume: 'Asia–Middle East' },
+  { id: 'ia3', from: 'singapore', to: 'jnpt', commodity: 'container', weight: 5, volume: 'Asia–Indian subcontinent' },
+  { id: 'sa1', from: 'shanghai', to: 'santos', commodity: 'container', weight: 4, volume: 'Asia–East coast South America' },
+  { id: 'af1', from: 'tangermed', to: 'lagos', commodity: 'container', weight: 3, volume: 'Europe/Med–West Africa' },
+  { id: 'cr1', from: 'rastanura', to: 'ningbo', commodity: 'crude', weight: 9, volume: 'Gulf–China crude: several million barrels/day' },
+  { id: 'cr2', from: 'basrah', to: 'jamnagar', commodity: 'crude', weight: 6, volume: 'Iraq–India crude' },
+  { id: 'cr3', from: 'rastanura', to: 'ulsan', commodity: 'crude', weight: 6, volume: 'Gulf–Korea crude' },
+  { id: 'cr4', from: 'fujairah', to: 'singapore', commodity: 'crude', weight: 5, volume: 'Gulf–Singapore crude and products' },
+  { id: 'cr5', from: 'houston', to: 'rotterdam', commodity: 'crude', weight: 5, volume: 'US crude exports to Europe' },
+  { id: 'cr6', from: 'corpuschristi', to: 'ningbo', commodity: 'crude', weight: 3, volume: 'US Gulf crude to Asia' },
+  { id: 'cr7', from: 'primorsk', to: 'jamnagar', commodity: 'crude', weight: 4, volume: 'Russian Baltic crude to India' },
+  { id: 'cr8', from: 'novorossiysk', to: 'jamnagar', commodity: 'crude', weight: 3, volume: 'Russian Black Sea crude via Suez' },
+  { id: 'cr9', from: 'bonny', to: 'rotterdam', commodity: 'crude', weight: 3, volume: 'West Africa crude to Europe' },
+  { id: 'lng1', from: 'raslaffan', to: 'tokyo', commodity: 'lng', weight: 5, volume: 'Qatar LNG to Japan' },
+  { id: 'lng2', from: 'raslaffan', to: 'zeebrugge', commodity: 'lng', weight: 4, volume: 'Qatar LNG to Europe' },
+  { id: 'lng3', from: 'sabinepass', to: 'rotterdam', commodity: 'lng', weight: 6, volume: 'US LNG, the largest supplier to Europe' },
+  { id: 'lng4', from: 'sabinepass', to: 'tokyo', commodity: 'lng', weight: 3, volume: 'US LNG to Asia via Panama' },
+  { id: 'lng5', from: 'gladstone', to: 'tokyo', commodity: 'lng', weight: 4, volume: 'Australian LNG to Japan' },
+  { id: 'io1', from: 'porthedland', to: 'qingdao', commodity: 'ironore', weight: 9, volume: 'Australia–China iron ore, the largest bulk trade' },
+  { id: 'io2', from: 'dampier', to: 'tianjin', commodity: 'ironore', weight: 6, volume: 'Pilbara iron ore to N. China' },
+  { id: 'io3', from: 'pontadamadeira', to: 'qingdao', commodity: 'ironore', weight: 5, volume: 'Brazil–China iron ore via Cape of Good Hope' },
+  { id: 'io4', from: 'tubarao', to: 'qingdao', commodity: 'ironore', weight: 4, volume: 'Brazil–China iron ore' },
+  { id: 'co1', from: 'newcastle', to: 'kashima', commodity: 'coal', weight: 4, volume: 'Australian coal to Japan' },
+  { id: 'co2', from: 'samarinda', to: 'guangzhou', commodity: 'coal', weight: 5, volume: 'Indonesian coal to China' },
+  { id: 'co3', from: 'richardsbay', to: 'mundra', commodity: 'coal', weight: 3, volume: 'South African coal to India' },
+  { id: 'gr1', from: 'santos', to: 'qingdao', commodity: 'grain', weight: 6, volume: 'Brazil soybeans to China' },
+  { id: 'gr2', from: 'neworleans', to: 'qingdao', commodity: 'grain', weight: 4, volume: 'US Gulf grain to Asia via Panama' },
+  { id: 'gr3', from: 'odesa', to: 'alexandria', commodity: 'grain', weight: 3, volume: 'Black Sea grain to Egypt' },
+  { id: 'gr4', from: 'vancouver', to: 'busan', commodity: 'grain', weight: 2, volume: 'Canadian grain to Asia' },
+];
